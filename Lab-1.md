@@ -1,20 +1,20 @@
 
-### Goal of the lab:
+# Goal of the lab:
 The goal of this lab was to help to review some of the basics of python.
 
-### Overview:
+# Overview:
 We review some basics of python, such as: 
-- python syntax <br>
+### python syntax
 We fixed some codes that were wrong, so that we could be more familiar with the syntax
-- markdown <br>
+### markdown 
 We reviewed how to write in bold and italics, and also some LaTex symbols
-- formatted printing <br>
+### formatted printing 
 We reviewed formatted print statements to print out variables according to the number of decimal places that we want. <br>
 Ex: print pi to 5 decimal places
 ```python
 print(f"pi is approximately equal to: {pi:.5f}")
 ```
-- lists <br>
+### lists 
 We tested our understanding of Python lists. <br>
 Ex: Make an empty list and use the append function to add to it the following numbers (16, 25, 121, 169, 225)
 ```python
@@ -27,7 +27,7 @@ list.append(225)
 
 print(list)
 ```
-- loops <br>
+### loops 
 We tested our understanding of loops in python, such as while loops and for loops. <br>
 Ex: Use a while loop to add up the multiples of 3 (starting at 0), while the total is less than 100.
 ``` python
@@ -39,7 +39,7 @@ while sum + x <= 100:
   x += 1
 print(sum)
 ```
-- conditionals <br>
+### conditionals 
 We tested our understanding of conditional statements (if statements). <br>
 Ex: Test whether or not 18/2 is the same as 36/4
 ``` python
@@ -48,7 +48,7 @@ if 18/2 == 36/4:
 else:
   print('they are not the same')
 ```
-- functions <br>
+### functions 
 We reviewed how to work with functions in python. <br>
 Ex: Write a function called feet2miles that takes in 1 argument, feet and returns the equivalent number of miles. Set the default value of feet to be 100. For reference, there are 5280 feet in a mile.
 ``` python
@@ -68,4 +68,4 @@ print(m)
 m = feet2miles(1000)
 print(m)
 ```
-- basic plotting
+### basic plotting
