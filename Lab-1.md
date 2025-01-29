@@ -28,7 +28,17 @@ list.append(225)
 print(list)
 ```
 - loops <br>
-
+We tested our understanding of loops in python, such as while loops and for loops. <br>
+Ex: Use a while loop to add up the multiples of 3 (starting at 0), while the total is less than 100.
+``` python
+sum = 0
+x = 0
+while sum + x <= 100:
+  if x%3 == 0:
+    sum = sum + x
+  x += 1
+print(sum)
+```
 - conditionals <br>
 
 - functions <br>
