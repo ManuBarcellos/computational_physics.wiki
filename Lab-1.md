@@ -49,5 +49,23 @@ else:
   print('they are not the same')
 ```
 - functions <br>
+We reviewed how to work with functions in python. <br>
+Ex: Write a function called feet2miles that takes in 1 argument, feet and returns the equivalent number of miles. Set the default value of feet to be 100. For reference, there are 5280 feet in a mile.
+``` python
+def feet2miles(feet = 100):
+  """  this function transforms the distance from feet to miles """
+  miles = feet/5280
+  return miles
 
+# This part is for testing the above.
+
+m = feet2miles(5280)
+print(m) # Should be 1
+
+m = feet2miles(1)
+print(m)
+
+m = feet2miles(1000)
+print(m)
+```
 - basic plotting
