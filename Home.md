@@ -1,7 +1,10 @@
 Welcome to the computational_physics wiki!
 
 ## Overview
-Computational Physics (PHYS 250) \n
-RB 138 \n
-M 2-4:50 \n
+Computational Physics (PHYS 250) 
+
+RB 138 
+
+M 2-4:50 
+
 W 2-4
