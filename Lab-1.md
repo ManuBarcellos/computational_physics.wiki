@@ -14,6 +14,19 @@ Ex: print pi to 5 decimal places
 ```python
 print(f"pi is approximately equal to: {pi:.5f}")
 ```
+- lists <br>
+We tested our understanding of Python lists. <br>
+Ex: Make an empty list and use the append function to add to it the following numbers (16, 25, 121, 169, 225)
+```python
+list = []
+list.append(16)
+list.append(25)
+list.append(121)
+list.append(169)
+list.append(225)
+
+print(list)
+```
 - loops <br>
 
 - conditionals <br>
