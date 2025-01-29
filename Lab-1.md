@@ -6,14 +6,18 @@ The goal of this lab was to help to review some of the basics of python.
 We review some basics of python, such as: 
 - python syntax <br>
 We fixed some codes that were wrong, so that we could be more familiar with the syntax
-- markdown
+- markdown <br>
 We reviewed how to write in bold and italics, and also some LaTex symbols
-- formatted printing
+- formatted printing <br>
+We reviewed formatted print statements to print out variables according to the number of decimal places that we want. <br>
+Ex: print pi to 5 decimal places
+```python
+print(f"pi is approximately equal to: {pi:.5f}")
+```
+- loops <br>
 
-- loops
+- conditionals <br>
 
-- conditionals
-
-- functions
+- functions <br>
 
 - basic plotting
