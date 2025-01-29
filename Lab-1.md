@@ -40,7 +40,14 @@ while sum + x <= 100:
 print(sum)
 ```
 - conditionals <br>
-
+We tested our understanding of conditional statements (if statements). <br>
+Ex: Test whether or not 18/2 is the same as 36/4
+``` python
+if 18/2 == 36/4:
+  print('they are the same')
+else:
+  print('they are not the same')
+```
 - functions <br>
 
 - basic plotting
