@@ -195,8 +195,26 @@ plt.axvline(np.mean(gauss_values)- np.std(gauss_values), ls = '--', color = 'bla
 ![image](https://github.com/user-attachments/assets/2af176da-95d7-49ab-ba3c-3b954627eecf)
 
 ### Multipanel Plot:
-We created a plot with 4 panel - two columns and two rows using plt.subplot. Sin(\theta) vs. \theta in the first panel, cos(𝜃)  vs.  𝜃  in the second panel.
-plot  𝑡𝑎𝑛(𝜃)  vs.  𝜃  in the third panel.
-plot all three functions together in the fourth panel.
+We created a plot with 4 panel - two columns and two rows using plt.subplot. The panels were: 𝑠𝑖𝑛(𝜃)  vs.  𝜃  in the first, 𝑐𝑜𝑠(𝜃)  vs.  𝜃  in the second, 𝑡𝑎𝑛(𝜃)  vs.  𝜃  in the third, and all three functions together in the fourth panel.
+```python
+theta = np.linspace(0, 2*np.pi, 100)
 
+# 1
+plt.subplot(2,2,1)
+plt.plot(theta, np.sin(theta))
+
+# 2
+plt.subplot(2,2,2)
+plt.plot(theta, np.cos(theta))
+
+# 3
+plt.subplot(2,2,3)
+plt.plot(theta, np.tan(theta))
+
+# 4
+plt.subplot(2,2,4)
+plt.plot(theta, np.sin(theta), 'black')
+plt.plot(theta, np.cos(theta), 'green')
+plt.plot(theta, np.tan(theta))
+```
 
