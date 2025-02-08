@@ -217,4 +217,4 @@ plt.plot(theta, np.sin(theta), 'black')
 plt.plot(theta, np.cos(theta), 'green')
 plt.plot(theta, np.tan(theta))
 ```
-
+![image](https://github.com/user-attachments/assets/890c99f5-5da8-4d6b-a78e-3ad9f77e466b)
