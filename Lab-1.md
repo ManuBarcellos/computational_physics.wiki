@@ -71,5 +71,18 @@ print(m)
 ### Basic plotting
 We reviewed how to plot some graphs and also subplots. <br>
 Ex: Heigth vs. time <br>
+```python
+def h(t):
+  return 50 + 15*t - (9.8*t**2)/2
+
+time = np.linspace(0, 5.07, 100)
+height = h(time)
+
+plt.figure()
+plt.plot(time, height)
+plt.title("Height vs Time")
+plt.xlabel("Time (s)")
+plt.ylabel("Height (m)")
+```
 <img width="573" alt="Captura de Tela 2025-01-31 às 9 05 20 PM" src="https://github.com/user-attachments/assets/77a81e0f-8921-43f9-9497-9e8178c602cb" />
 
