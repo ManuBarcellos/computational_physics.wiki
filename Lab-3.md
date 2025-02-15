@@ -12,7 +12,7 @@ Starting from the initial condition $(t_0,y_0)$, the method computes subsequent 
 $y_{n+1} = y_n + h \times f(t_n,y_n)$ <br>
 where $h$ is the time step size. The Euler method is valuable for solving ODEs where no analytical solution exists, or where numerical approximations are needed for practical applications.
 
-# Lab
+# Lab:
 * Goal: <br>
 In this lab, we use the Euler method to model how the number of radioactive nuclei decreases over time. While we discuss Uranium-235, this method applies to any radioactive isotope or any system undergoing exponential decay.
 * Decay Differential Equation: <br>
