@@ -1,0 +1,329 @@
+# Lab 5:
+## Goal
+This lab focuses on modeling the motion of a mass oscillating on a spring using numerical methods. We will visualize data, derive the analytic solution, and compare it with numerical solutions obtained using the Euler and Euler-Cromer methods.
+## Overview
+- Part 1: Visualize Data and Determine Analytic Solution
+
+-- Plot data of a mass oscillating on a spring.
+
+-- Determine the analytic solution: $𝑥(𝑡)=𝐴𝑐𝑜𝑠(𝜔𝑡−𝜙)$.
+
+- Part 2: Model Motion with the Euler Method
+
+-- Implement the Euler method to numerically solve the motion.
+
+-- Compare the numerical solution with the analytic solution.
+
+-- Plot energy as a function of time to observe energy conservation.
+
+- Part 3: Model Motion with the Euler-Cromer Method
+
+-- Implement the Euler-Cromer method to improve accuracy.
+
+-- Compare with both the Euler and analytic solutions.
+
+-- Plot energy over time to analyze stability.
+
+### Part 1: Visualize Data and Plot Solution for Simple Harmonic Oscillator
+
+- Step 1: Import Data into Colab
+
+We used wget to fetch data from GitHub and processed it:
+```python
+!pip install wget
+import wget
+
+!wget https://raw.githubusercontent.com/rfinn/computational_physics/refs/heads/main/data/shm_mass_spring_good.csv
+
+# use astropy to read in your data file
+from astropy.io import ascii
+data = ascii.read("shm_mass_spring_good.csv",delimiter=',')
+
+# save the time and position data
+time = data["Time(s)"]
+position = data["Position(m)"]
+velocity = data["Velocity(m/s)"]
+# subtract the mean of the position from the position
+position1 = position - np.mean(position)
+```
+
+- Step 2: Plot Position vs Time 
+
+We plotted the position vs time, so we could visualize the data better.
+```python
+# code to plot your position vs time data here
+plt.plot(time, position1)
+plt.xlabel('Time(s)')
+plt.ylabel('Position(m)')
+```
+![image](https://github.com/user-attachments/assets/fe1c9893-7bbd-4930-b377-0da8d99b4009)
+
+- Step 3: Determine Parameters of Analytic Solution
+
+-- Amplitude (A): Peak value of the position.
+
+--Period (T): Time to complete one oscillation.
+
+```python
+A = 0.043
+T = 0.75
+omega = 2 * np.pi / T
+```
+
+- Step 4: Plot Data and Analytic Solution
+
+We defined a function for the analytic solution:
+```python
+# write a function to calculate the position of the SHO
+# input = A, omega, phi, t
+# return = position
+def pos(A, omega, phi, t):
+  '''This function takes as input the amplitude, omega, phi and t, and return the position of the mass'''
+
+  position = A * np.cos((omega*t) - phi)
+
+  return position
+```
+
+Using trial and error, we set $\phi = -\frac{\pi}{4}$ and plotted:
+```python
+phi = -np.pi/4
+
+# enter your code to plot your data and analytic solution
+# be sure to use your function
+position2 = pos(A, omega, phi, time)
+
+plt.plot(time, position1, 'ro', label = 'Data solution')
+plt.plot(time, position2, label = 'Analytic solution')
+plt.xlabel('Time(s)')
+plt.ylabel('Position(m)')
+plt.legend()
+```
+![image](https://github.com/user-attachments/assets/38468608-6991-4b38-a505-4c998011d470)
+
+### Part 2: Model Motion with the Euler Method
+
+- Step 1: Acceleration Function
+
+Using Hooke's law, we defined:
+```python
+# acceleration function here
+# write the multi-line comment at the beginning
+def acceleration(k, m, x):
+  """
+  description: calculates the acceleration using Hooke's law
+
+  parameters: spring constant (k), mass (m), displacement from equilibrium (x)
+
+  return: acceleration
+  """
+  acceleration = -k * x / m
+  return acceleration
+```
+
+- Step 2: Initialize Arrays
+
+We defined the initialized function to initialize the arrays.
+```python
+# write your initialize function
+# be sure to include your multi-line comment string
+
+def initialize(x0, v0, tmax, dt):
+  """
+  description: calculates the number of time steps, creates the time, position and velocity arrays,
+  and sets the first value of the position and velocity array
+
+  parameters: initial position (x0), initial velocity (v0), total time (tmax), and time step (dt)
+
+  return: time, position and velocity arrays
+  """
+  nsteps = int(tmax/dt)
+  time = np.zeros(nsteps)
+  position = np.zeros(nsteps)
+  velocity = np.zeros(nsteps)
+  position[0] = x0
+  velocity[0] = v0
+  return (time, position, velocity)
+```
+
+- Step 3: Implement Euler Method
+
+We defined the calculate function using the Euler method
+```python
+# write your calculate function here
+def calculate(time, position, velocity, k, m, dt):
+  """
+  description: calculates the position and velocity as a function of time using the Euler method.
+
+  parameters: time array, position array, velocity array, spring constant(k), mass(m), time step(dt)
+
+  return: time, position and velocity arrays
+  """
+  for i in range(1, len(time)):
+    position[i] = position[i - 1] + velocity[i - 1] * dt
+    velocity[i] = velocity[i - 1] + acceleration(k, m, position[i - 1]) * dt
+    time[i] = time[i - 1] + dt
+
+  return(position, velocity, time)
+```
+
+- Step 4: Run Simulation and Plot Results
+
+We wrote our main program, where we defined the initial values, called the initialize and calculate functions, and also plotted the position vs time and the analytic solution from part 1. 
+
+```python
+# define the values for the initial position and velocity
+# use the values you determined from Part 1
+x0 = 0.03
+vx0 = -0.32
+
+# set the amplitude, mass and spring constant to the values from Part 1
+A = 0.043
+m = 0.150
+k = (omega**2)*m
+
+# Enter the period you determined from Part 1
+T = 0.75
+# set the time step to a small fraction of the period
+dt = T/100
+
+# set tmax to 5x the period
+tmax = T*5
+
+
+# call initialize
+t, p, v = initialize(x0, vx0, tmax, dt)
+
+
+# call calculate
+pc, vc, tc = calculate(t, p, v, k, m, dt)
+
+# plot position versus time
+# set the figure size to (8,6)
+plt.figure(figsize = (8,6))
+plt.plot(tc, pc, label = 'mass on the spring')
+
+
+# overplot your analytic solution from Part 1
+plt.plot(time, position2, label = 'analytic solution')
+plt.xlabel('Time(s)')
+plt.ylabel('Position(m)')
+plt.legend()
+```
+![image](https://github.com/user-attachments/assets/4b2cac00-82f8-43a8-a7e6-248f69cd49cb)
+
+- Step 5: Energy Conservation
+
+We calculated the total energy and plotted the energy vs time graph.
+```python
+# Your plot of energy vs time here
+energy = ((1/2)*m*(vc**2)) + ((1/2)*k*(pc**2))
+plt.plot(tc, energy)
+plt.xlabel('Time(s)')
+plt.ylabel('Energy(joules)')
+```
+![image](https://github.com/user-attachments/assets/decacef5-aff6-4f03-9aa9-c83eb767db9d)
+
+--Does the Euler method conserve energy?
+
+--No, it introduces numerical damping or growth, leading to an incorrect total energy over time. This makes it unsuitable for modeling oscillatory motion accurately.
+
+### Part 3: Model Motion with the Euler-Cromer Method
+
+- Step 1: Implement Euler-Cromer Method
+
+The Euler-Cromer method updates velocity before position, improving stability.
+```python
+# your euler_cromer_calculate
+
+def euler_cromer_calculate(time, position, velocity, k, m, dt):
+  """
+  description: calculates the position and velocity as a function of time using the Euler method.
+
+  parameters: time array, position array, velocity array, spring constant(k), mass(m), time step(dt)
+
+  return: time, position and velocity arrays
+  """
+  for i in range(1, len(time)):
+    velocity[i] = velocity[i - 1] + acceleration(k, m, position[i - 1]) * dt
+    position[i] = position[i - 1] + velocity[i] * dt
+    time[i] = time[i - 1] + dt
+
+  return(position, velocity, time)
+```
+
+- Step 2: Run Simulation and Plot Results
+
+We wrote our main program, where we defined the initial values, called the euler_cromer_calculate function, and also plotted the position vs time from Euler and Euler-cromer. 
+```python
+# copy your main function cell from above
+# call euler_cromer_calculate instead of calculate
+
+# define the values for the initial position and velocity
+# use the values you determined from Part 1
+x0 = 0.03
+vx0 = -0.32
+
+# set the amplitude, mass and spring constant to the values from Part 1
+A = 0.043
+m = 0.150
+k = (omega**2)*m
+
+# Enter the period you determined from Part 1
+T = 0.75
+# set the time step to a small fraction of the period
+dt = T/100
+
+# set tmax to 5x the period
+tmax = T*5
+
+pc1, vc1, tc1 = euler_cromer_calculate(t, p, v, k, m, dt)
+
+
+plt.plot(tc1, pc1,'ko', label = 'Euler-Cromer')
+plt.plot(tc, pc, 'r*', label = 'Euler')
+plt.xlabel('Time(s)')
+plt.ylabel('Position(m)')
+plt.legend()
+```
+![image](https://github.com/user-attachments/assets/d889cede-2466-4761-9646-31beed432599)
+
+- Step 3: Energy Conservation Comparison
+
+We calculated energy using the new variables, and plotted the energy vs time graph from Euler and Euler-cromer. 
+```python
+# copy your total energy vs time plot from above
+# but plot the output from the Euler-Cromer solution here
+
+# Your plot of energy vs time here
+energy1 = ((1/2)*m*(vc1**2)) + ((1/2)*k*(pc1**2))
+plt.plot(tc1, energy1, label = 'Euler-Cromer')
+plt.plot(tc, energy, label = 'Euler')
+plt.xlabel('Time(s)')
+plt.ylabel('Energy(joules)')
+plt.legend()
+```
+![image](https://github.com/user-attachments/assets/fe9d27bb-2064-4b76-b6f9-b9cbabc3e2a1)
+
+-- Euler vs. Euler-Cromer: The Euler method updates position and velocity separately, leading to energy drift. The Euler-Cromer method updates velocity first, ensuring better energy conservation.
+
+-- Energy Conservation: The Euler-Cromer method conserves energy, maintaining a stable total energy over time, making it more suitable for modeling oscillatory motion.
+
+- Step 4: Velocity vs Position Plot
+
+We plotted the velocity vs position plot using the Euler-cromer method
+```python
+plt.scatter(pc1, vc1, c=tc1)
+plt.xlabel('Position(m)')
+plt.ylabel('Velocity(m/s)')
+```
+![image](https://github.com/user-attachments/assets/4aab9bb0-2da0-4857-b505-d59754c88cf3)
+
+-- The plot shows an elliptical shape because the motion is periodic, with velocity changing as the position oscillates. This shape represents the continuous exchange between kinetic and potential energy in simple harmonic motion.
+
+
+# Lecture: Damped and Driven Motion and Chaos
+## Overview
+This lecture explores the behavior of damped and driven oscillatory systems, focusing on the motion of a mass-spring system and a pendulum under different conditions. We analyze how damping and external driving forces influence the motion, leading to periodic or chaotic behavior.
+
+### Part 1: 
