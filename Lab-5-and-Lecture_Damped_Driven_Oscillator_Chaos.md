@@ -326,4 +326,258 @@ plt.ylabel('Velocity(m/s)')
 ## Overview
 This lecture explores the behavior of damped and driven oscillatory systems, focusing on the motion of a mass-spring system and a pendulum under different conditions. We analyze how damping and external driving forces influence the motion, leading to periodic or chaotic behavior.
 
-### Part 1: 
+### Part 1: Euler-Cromer Method for Simple Harmonic Oscillator with Damping
+Equation of Motion
+
+- Step 1: Acceleration Function
+
+We implemented a function to compute acceleration, incorporating damping effects.
+```python
+# acceleration function here
+# write the multi-line comment at the beginning
+def acceleration(omega, x, q=0, vx=0):
+  """
+  description: calculates acceleration
+
+  parameters: angular frequency (omega), displacement from equilibrium (x), damping parameter (q), and velocity in the x direction (vx)
+
+  return: acceleration
+
+
+  """
+  # your code here
+  acceleration = -((k/m)*x)-(q*vx))
+
+  return acceleration
+```
+
+- Step 2: Initialize Arrays
+
+Arrays for time, position, and velocity were created and initialized. (Same function from Lab 5 / Part 2 / Step 2)
+```python
+# write your initialize function
+# be sure to include your multi-line comment string
+
+def initialize(x0, v0, tmax, dt):
+  """
+  description: calculates the number of time steps, creates the time, position and velocity arrays,
+  and sets the first value of the position and velocity array
+
+  parameters: initial position (x0), initial velocity (v0), total time (tmax), and time step (dt)
+
+  return: time, position and velocity arrays
+  """
+  nsteps = int(tmax/dt)
+  time = np.zeros(nsteps)
+  position = np.zeros(nsteps)
+  velocity = np.zeros(nsteps)
+  position[0] = x0
+  velocity[0] = v0
+  return (time, position, velocity)
+```
+
+- Step 3: Euler-Cromer Calculation
+
+The Euler-Cromer method was applied to update velocity before position, improving numerical stability. (Same function as Lab 5 / Part 3 / Step 1)
+```python
+# write your calculate function here
+def euler_cromer_calculate(time, position, velocity, omega, dt, q=0, FD=0, omegaD=0):
+  """
+  description: calculates the position and velocity as a function of time using the Euler method.
+
+  parameters: time array, position array, velocity array, spring constant(k), mass(m), time step(dt)
+
+  return: time, position and velocity arrays
+  """
+  for i in range(1, len(time)):
+    velocity[i] = velocity[i - 1] + acceleration(omega, position[i - 1], q=q, vx=velocity[i-1], FD=FD, omegaD=omegaD, t=time[i-1]) * dt
+    position[i] = position[i - 1] + velocity[i] * dt
+    time[i] = time[i - 1] + dt
+
+  return(time, position, velocity)
+```
+
+- Step 4: Running the Simulation
+
+We wrote our main program by entering the parameters given, calling the initialize and calculate functions, and plotting the results testing different values of q to produced underdamped, critically damped, and over dampled motion.
+
+```python
+# enter parameters from above
+A = .05
+m = 1
+k = 1
+x0 = A
+vx0 = 0
+phi = 0
+# calculate omega from k and m
+omega = np.sqrt(k/m)
+# calculate the period from omega
+T = 2*np.pi/omega
+# set the time step to a small fraction of the period
+dt = T/100
+
+# set tmax to 3x the period
+tmax = 3*T
+
+# create figure and set the figure size to (10,4)
+plt.figure(figsize=(10,4))
+
+# adjust spacing between subplots
+plt.subplots_adjust(wspace=.3)
+
+
+# choose 3 different values of q to create the damping scenarios shown above
+qvals = [0, 0.5, 2, 5]
+for myq in qvals:
+  # call initialize
+  time, position, velocity = initialize(x0, vx0, tmax, dt)
+
+  # call calculate
+  timec, positionc, velocityc = euler_cromer_calculate(time, position, velocity, omega, dt, q=myq)
+
+
+  plt.subplot(1,2,1)
+  # plot position versus time
+  plt.plot(timec, positionc, label = f'q= {(myq):.1f}')
+
+  plt.subplot(1,2,2)
+  # plot velocity vs position - the phase space diagram
+  plt.plot(positionc, velocityc, label = f'q= {(myq):.1f}')
+
+plt.subplot(1,2,1)
+# overplot your analytic solution from Part 1
+t_analytic = np.linspace(0,tmax,1000)
+xeqn = A*np.cos(omega*t_analytic)
+plt.plot(t_analytic,xeqn,ls='--',lw=3,label='Analytic Solution')
+
+
+# label axes for subplot(1,2,1) using 16 point font
+plt.xlabel('Time(s)', fontsize = 16)
+plt.ylabel('Position(m)', fontsize = 16)
+
+# add a title and legend for suplot(1,2,1)
+plt.title('SHO with Damping')
+plt.legend()
+
+plt.subplot(1,2,2)
+# label axes for subplot(1,2,2) using 16 point font
+plt.xlabel('Position(m)', fontsize = 16)
+plt.ylabel('Velocity(m/s)', fontsize = 16)
+# add a title (Phase Space Diagram) and legend for suplot(1,2,2)
+plt.title('Phase Space Diagram')
+plt.legend()
+```
+![image](https://github.com/user-attachments/assets/5929f626-b0f7-45b0-890b-b9255a4f33c5)
+
+### Part 2: Damped and Driven Mass on a Spring
+
+- Step 1: Updating the Acceleration Function
+
+The acceleration function was modified to include the driving force parameters
+```python
+# acceleration function here
+# write the multi-line comment at the beginning
+def acceleration(omega, x, q=0, vx=0, FD=0, omegaD=0, t=0):
+  """
+  description: calculates acceleration
+
+  parameters: angular frequency (omega), displacement from equilibrium (x), damping parameter (q), and velocity in the x direction (vx)
+
+  return: acceleration
+
+
+  """
+  # your code here
+  acceleration = -((k/m)*x)-(q*vx)+(FD*np.sin(omegaD*t))
+
+  return acceleration
+```
+
+- Step 2: Running the Simulation
+
+Same approach as Part 1, Step 4
+```python
+# enter the parameters listed above
+# set the amplitude, mass and spring constant
+A = .05
+m = 1
+k = 1
+# set the initial conditions to easy values
+x0 = A
+vx0 = 0
+phi = 0
+
+# calculate omega from k and m
+omega = np.sqrt(k/m)
+# calculate the period from omega
+T = (2*np.pi)/omega
+
+# set the time step to a small fraction of the period
+dt = T/100
+
+# set tmax to 15x the period
+tmax = 15*T
+
+# add a figure with a figsize = (10,4)
+plt.figure(figsize=(10,4))
+
+# adjust the spacing between plots
+plt.subplots_adjust(wspace=.3)
+
+# use q = 0.5 while we vary the values of FD
+myq = 0.5
+
+# set the frequency of the damping force, OmegaD, to 1/3 of the
+# natural frequency omega
+OmegaD = 1/3*omega
+
+# create a list of values to loop over
+FDlist = [0, 0.5, 1.2]
+for FD in FDlist:
+  # call initialize and save returned arrays as t, x, and v
+  t, x, v = initialize(x0, vx0, tmax, dt)
+
+
+  # call calculate
+  tc, xc, vc = euler_cromer_calculate(t, x, v, omega, dt, q=myq, FD=FD, omegaD=OmegaD)
+
+
+
+  plt.subplot(1,2, 1)
+  # plot position versus time, label each plot with value of q and FD
+  plt.plot(tc, xc, label = f'q= {(myq):.1f}, FD={(FD):.1f}')
+
+
+  plt.subplot(1,2,2)
+  # plot velocity vs position to create a phase-space diagram
+  # label each plot with value of q and FD
+  plt.plot(xc, vc, label = f'q= {(myq):.1f}, FD={(FD):.1f}')
+
+
+
+# overplot your analytic solution from Part 1
+plt.subplot(1,2,1)
+t_analytic = np.linspace(0,tmax,1000)
+xeqn = A*np.cos(omega*t_analytic)
+plt.plot(t_analytic,xeqn,ls='--',lw=1,label='Analytic Solution')
+
+# add legend, labels and title for the left plot
+plt.legend()
+plt.xlabel('Time(s)', fontsize = 16)
+plt.ylabel('Position(m)', fontsize = 16)
+plt.title('SHO with Damping')
+
+
+
+plt.subplot(1,2,2)
+# add legend, labels and title for the right plot
+plt.legend()
+plt.xlabel('Time(s)', fontsize = 16)
+plt.ylabel('Position(m)', fontsize = 16)
+plt.title('Phase Space Diagram')
+```
+![image](https://github.com/user-attachments/assets/8c0d2af5-ebbd-4e5e-b185-827d29e6de09)
+
+### Part 3: Damped and Driven Pendulum
+
+![image](https://github.com/user-attachments/assets/93a42695-d150-4eeb-8912-4803bfe518b8)
