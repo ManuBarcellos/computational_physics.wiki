@@ -580,4 +580,151 @@ plt.title('Phase Space Diagram')
 
 ### Part 3: Damped and Driven Pendulum
 
+- Part 1: Acceleration Function for the Pendulum
+
+A new function, accelerationP, was created to handle angular motion.
+```python
+# your accelerationP function here
+def accelerationP(omega, theta, q=0, vx=0, FD=0, omegaD=0, t=0):
+  """
+  description: calculates acceleration
+
+  parameters: angular frequency (omega), displacement from equilibrium (x), damping parameter (q), and velocity in the x direction (vx)
+
+  return: acceleration
+
+
+  """
+  # your code here
+  accelerationP = -((k/m))*np.sin(theta)-(q*vx)+(FD*np.sin(omegaD*t))
+
+  return accelerationP
+```
+
+- Step 2:  Euler-Cromer Calculation for the Pendulum
+
+The Euler-Cromer method was adapted to handle pendulum motion, including conditions to keep $\theta$ within the range $- \pi$ to $\pi$.
+```python
+# your calculateP function here
+
+def euler_cromer_calculateP(t, x, v, omega, dt, q=0, FD=0, omegaD=0):
+  """
+  description: calculates the position and velocity as a function of time using the Euler method.
+
+  parameters: time array, position array, velocity array, spring constant(k), mass(m), time step(dt)
+
+  return: time, position and velocity arrays
+  """
+  for i in range(1, len(t)):
+    t[i] = t[i - 1] + dt
+    v[i] = v[i - 1] + accelerationP(omega, x[i - 1], q=q, vx=v[i-1], FD=FD, omegaD=omegaD, t=t[i-1]) * dt
+    x[i] = x[i - 1] + v[i] * dt
+
+
+    if (x[i] > np.pi):
+      x[i] = x[i] - 2*np.pi
+    if (x[i] < -np.pi):
+      x[i] = x[i] + 2*np.pi
+
+
+  return(t, x, v)
+```
+
+- Step 3: Running the Simulation
+
+```python
+# your main code here
+
+# parameters from above
+# initial conditions for the pendulum
+theta0 = np.pi/6
+omega0 = 0
+
+# parameters of the pendulum
+g = 9.8
+l = 9.8
+omega = np.sqrt(g/l)
+
+
+# calculate period T from omega
+T = (2*np.pi)/omega
+
+# set the time step to a small fraction of the period
+dt = T/100
+
+# set tmax to 10x the period
+tmax = 10*T
+
+# we will use a damping constant of 0.5 and explore the impact of
+# different driving forces
+myq = 0.5
+
+# we set the frequency of the driving force to 2/3 of the natural frequency
+OmegaD = 2/3*omega
+
+###   PLOTTING
+# make a figure with figsize=(10,4)
+plt.figure(figsize=(10,4))
+
+# adjust spacing between plots
+plt.subplots_adjust(wspace=.3)
+
+
+# calculate the result for the following damping forces
+FDlist = [0, 0.5, 1.2]
+
+
+# loop over values of FD
+for FD in FDlist:
+  # call initialize
+  tp, xp, vp = initialize(theta0, omega0, tmax, dt)
+
+  # call calculateP
+  tpc, xpc, vpc = euler_cromer_calculateP(tp, xp, vp, omega, dt, q=myq, FD=FD, omegaD=OmegaD)
+
+
+  plt.subplot(1,2,1)
+  # plot position versus time in plt.subplot(1,2,1)
+  plt.plot(tpc, xpc, label = f'q= {(myq):.1f}, FD={(FD):.1f}')
+
+
+  plt.subplot(1,2,2)
+  # plot velocity vs position in plt.subplot(1,2,2)
+  plt.plot(xpc, vpc, label = f'q= {(myq):.1f}, FD={(FD):.1f}')
+
+# overplot your analytic solution
+plt.subplot(1,2,1)
+t_analytic = np.linspace(0,tmax,1000)
+xeqn = A*np.cos(omega*t_analytic)
+
+# label axes for subplot(1,2,1) using 16 point font
+plt.legend()
+plt.xlabel('Time(s)', fontsize = 16)
+plt.ylabel('Position(m)', fontsize = 16)
+plt.title('Damped and Driven Pendulum')
+
+# add a title and legend for suplot(1,2,1)
+
+plt.subplot(1,2,2)
+# label axes for subplot(1,2,2) using 16 point font
+plt.xlabel('Position(m)', fontsize = 16)
+plt.ylabel('Velocity(m/s)', fontsize = 16)
+
+# add a title (Phase Space Diagram) and legend for suplot(1,2,2)
+plt.title('Phase Space Diagram')
+plt.legend()
+```
 ![image](https://github.com/user-attachments/assets/93a42695-d150-4eeb-8912-4803bfe518b8)
+
+### Conclusion:
+Damped Mass-Spring System: The motion varied based on the damping constant. With small damping, the mass oscillated with decreasing amplitude. With large damping, the mass returned to equilibrium without oscillating.
+
+Driven Pendulum Motion:
+
+-- With a small driving force, the motion was periodic and regular.
+
+-- With moderate driving, motion remained periodic but was more complex.
+
+-- With a high driving force, the motion became chaotic, highly sensitive to initial conditions, and never exactly repeated.
+
+This lecture demonstrated how external forces and damping influence oscillatory systems, leading to, sometimes, an unpredictable behavior.
