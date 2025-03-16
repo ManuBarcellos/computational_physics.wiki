@@ -1,5 +1,7 @@
 ## Goal:
-The goal of this lab is to model the motion of a planet orbiting a star using numerical methods. We start by simulating Earth's orbit around the Sun but write the code in a way that can be adapted for other two-body systems. Our units are Astronomical Units (AU) for distance and years for time, assuming the Sun is fixed at the center.
+The goal of this lab is to model the motion of a planet orbiting a star using numerical methods. We started by simulating Earth's orbit around the Sun but writing the code in a way that can be adapted for other two-body systems. Our units are Astronomical Units (AU) for distance and years for time, assuming the Sun is fixed at the center.
+
+## Overview:
 
 ### Part 1: Initialize Function
 We created a function to initialize time, position, and velocity arrays.
@@ -201,3 +203,106 @@ mtarr, mxarr, myarr, mvxarr, mvyarr = main(x0, y0, v0x, v0y, tmax, dt, cromer=Tr
 - The Earth's orbit is nearly circular.
 
 - The radius and velocity change slightly over time. 
+
+### Part 7: Increasing and Decreasing the initial velocity.
+We increased and decreased the initial velocity by one, and then reran main. We also adjusted tmax so that the planet completes at least one full orbit.
+```python
+# write your code here to increase the initial velocity by one
+
+x0 = 1 # initial x position in AU
+y0 = 0 # initial y position in AU
+v0x = 0 # initial x velocity in AU/yr
+v0y = 2*np.pi +1 # initial y velocity in AU/yr
+tmax = 1.9 # time in years
+dt = 0.01 # time step in years
+
+
+# call main
+mtarr, mxarr, myarr, mvxarr, mvyarr = main(x0, y0, v0x, v0y, tmax, dt, cromer=True)
+```
+![image](https://github.com/user-attachments/assets/60679d93-102d-42c7-a847-fd573959028c)
+
+```python
+# write code to decrease initial velocity by one
+x0 = 1 # initial x position in AU
+y0 = 0 # initial y position in AU
+v0x = 0 # initial x velocity in AU/yr
+v0y = 2*np.pi - 1 # initial y velocity in AU/yr
+tmax = 0.7 # time in years
+dt = 0.005 # time step in years
+
+
+# call main
+mtarr, mxarr, myarr, mvxarr, mvyarr = main(x0, y0, v0x, v0y, tmax, dt, cromer=True)
+```
+![image](https://github.com/user-attachments/assets/060c76e1-4ebd-4838-bda0-cc9e68b965e6)
+
+- Increasing velocity: The orbit becomes more elliptical, with the sun in the right focus, moving farther from the Sun before returning closer. Speed decreases when farther and increases when closer.
+
+- Decreasing velocity: The orbit again becomes elliptical, with the sun in the left focus, but moves closer to the Sun before returning farther. Speed increases when closer and decreases when farther.
+
+- Kepler’s 1st Law: Results are consistent, as the orbits remain elliptical with the Sun at one focus. Initial velocity and position determine if a planet or other solar system body orbits in a circular or elliptical orbit.
+
+- Kepler’s 2nd Law: The results show that planets move faster when closer to the Sun and slower when farther, matching the law.
+
+### Part 7: Stability of the Orbital Model
+We increased the total time to 2, 3, and 4 years.
+```python
+x0 = 1 # initial x position in AU
+y0 = 0 # initial y position in AU
+v0x = 0 # initial x velocity in AU/yr
+v0y = 2*np.pi # initial y velocity in AU/yr
+tmax = 4 # time in years
+dt = 0.01# time step in years
+
+
+# call main
+mtarr, mxarr, myarr, mvxarr, mvyarr = main(x0, y0, v0x, v0y, tmax, dt, cromer=True)
+```
+![image](https://github.com/user-attachments/assets/2aadebe7-15f0-472c-bfd2-7ae206098de1)
+
+- The orbit stayed stabled, as the points from multiple orbits fell on top of each other.
+
+### Part 8: Euler vs. Euler-Cromer Method
+We ran the program again, but using the Euler method, instead of them Euler-Cromer.
+```python
+x0 = 1 # initial x position in AU
+y0 = 0 # initial y position in AU
+v0x = 0 # initial x velocity in AU/yr
+v0y = 2*np.pi # initial y velocity in AU/yr
+tmax = 4 # time in years
+dt = 0.01# time step in years
+
+
+# call main
+mtarr, mxarr, myarr, mvxarr, mvyarr = main(x0, y0, v0x, v0y, tmax, dt, cromer=False)
+```
+![image](https://github.com/user-attachments/assets/258188de-ad4b-4f9a-988a-8e14ceb46654)
+
+- The orbit is not stabled 
+
+- The radius increases over time, while the velocity decreases.
+
+- The energy decreases over time, meaning it does not conserve energy.
+
+### Part 9: Adapting the model
+We adapted the code to model the motion of mars. 
+
+```python
+a = 1.52
+e = 0.093
+
+x0 = a*(1+e) # initial x position in AU
+y0 = 0 # initial y position in AU
+v0x = 0 # initial x velocity in AU/yr
+v0y = 2*np.pi * np.sqrt(((1-e)/(a*(1+e)))*(1+(6.6*10**11)/(2*10**23))) # initial y velocity in AU/yr
+tmax = 1.88 # time in years
+dt = 0.01 # time step in years
+
+
+# call main
+mtarr, mxarr, myarr, mvxarr, mvyarr = main(x0, y0, v0x, v0y, tmax, dt, cromer=True)
+```
+![image](https://github.com/user-attachments/assets/9fb2dac0-7d59-4210-9985-b786c2b82677)
+
+- For the model to work, and Mars to complete an entire revolution, we needed to change the tmax from 1 to 1.88 years, which is the period of Mars.
