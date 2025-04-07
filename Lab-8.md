@@ -177,7 +177,7 @@ The max period is: 136.652 months.
 
 - The known period is around 11 years, 132 months. Therefore, the estimators were really close to the actual value.
 
-### Part 4: Build a square wave from cosine functions
+### Part 4: Building a square wave from cosine functions
 
 -In this part, we approximate a square wave by summing multiple sine waves of increasing frequencies and decreasing amplitudes
 ```python
